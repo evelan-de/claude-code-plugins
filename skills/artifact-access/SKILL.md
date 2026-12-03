@@ -35,9 +35,9 @@ Which artifacts: `last <N>d` (default `last 30d`), links, or `title <text>`, as 
 - **Never read an artifact's content**: no `read_artifact`. Artifacts may hold client data.
 - **Never point to a wider option.** The instructions name only "Only people invited";
   never "Anyone with the link" or "Anyone in <organization>".
-- **Invite only confirmed addresses.** An email comes from `~/.claude/artifact-access/people.json`
-  or from the user's own words. Never from Jira (it hides emails), git history, a guess like
-  `firstname@company`, or an artifact.
+- **Invite only confirmed addresses.** An email comes from `~/.claude/artifact-access/people.json`,
+  from the user's own words, or from a Jira profile that shows it, confirmed by the user.
+  Never from git history, a guess like `firstname@company`, or an artifact.
 - **The server decides.** An artifact is private only when `get_artifact` reports it as
   restricted (`owner`, or `users` when people are invited), never on the user's "done"
   alone. Invited means `users` and the user confirming each person is listed.
@@ -50,8 +50,12 @@ Follow `references/select-artifacts.md`; add a column "to do" to the table.
 - `private`: targets are the open ones; restricted ones are listed and left alone.
 - `invite`: resolve every entry first. An entry with `@` is an email, used as given; offer
   to save it under a name. Any other entry is a name looked up in `people.json` (a name to
-  email map, case ignored: `{"Butch": "butch@example.com"}`); an unknown name: ask for the
-  email and offer to save it (create the file with mode 600). A target still open without
+  email map, case ignored: `{"Butch": "butch@example.com"}`). Not there and the Atlassian
+  tools are connected: `getPeopleInfo` with the name. Its `email` is often `null` (the
+  person's profile hides it); a shown one is a candidate: ask the user to confirm it is the
+  address the person signs in to claude.ai with. Still none: ask the user. Offer to save a
+  confirmed email (create the file with mode 600). The owner's own email: leave it out, the
+  owner already has access. A target still open without
   `private` in the call: say inviting does not close the link and ask whether to add
   `private`.
 
