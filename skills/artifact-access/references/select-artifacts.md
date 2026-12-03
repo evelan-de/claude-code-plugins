@@ -32,7 +32,8 @@ states its own default.
 
 ## Steps
 
-1. `list_artifacts` with `paged: true` and `limit: 100`, then again with `cursor` set to each
+1. For a time word or `title` (links alone: go to 4): `list_artifacts` with `paged: true` and
+   `limit: 100`, then again with `cursor` set to each
    `next_cursor`, the other arguments unchanged, until a page has none; never stop at a page
    because of its count. With `title <text>`, add
    `query: "<text>"` (it searches titles and descriptions), then keep only entries whose title
@@ -41,9 +42,10 @@ states its own default.
    `include pinned` was given or the artifact was named by its link or slug.
 3. The only date is `updated_at`, the last change, not the creation. Compare it with today's
    date and say once that "older than" means "not changed for".
-4. A link matches an entry's `url`, a slug its `slug` (the id in the link is not the slug).
-   A link or slug with no entry among the user's own: report "not yours or not found" and
-   leave it out.
+4. Links and slugs need no full listing: `get_artifact` takes either (the id in a link is
+   not the slug) and returns slug and title; then `list_artifacts` with `paged: true` and
+   `query: "<title>"` must show that slug with `"rel": "mine"`. Not found, or not the
+   user's own: report "not yours or not found" and leave it out.
 5. `get_artifact` for each remaining entry: its `read` gives the access and the group.
 6. Say how the arguments were read, in one line: "Read as: make private, changed in the
    last 2 days, yours, currently open".
