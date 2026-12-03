@@ -12,7 +12,8 @@ The artifacts server (the `claude-artifacts` MCP tools) reports who can see an a
 has no tool to change it. The change is three clicks in the Share panel of claude.ai, made by
 the user in their own browser. This skill finds every artifact that needs it, tells the user
 exactly what to click, and counts an artifact as done only when the server reports it.
-Deleting needs no clicks: that is `evelan:artifact-cleanup`.
+To browse every artifact with its access, or to delete one, point the user to Claude Code's
+built-in Artifacts panel (`/artifacts`; `d` deletes the selected artifact).
 
 Why not click for the user: claude.ai's bot check stops browsers a tool controls (seen
 2026-12-03: the Cloudflare check never completed), and its terms limit scripted use. Never
