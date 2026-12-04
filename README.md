@@ -127,6 +127,8 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see
 | `/evelan:preview` | switches to the `preview` branch, pulls, and offers to delete the branch you left |
 | `/evelan:port-from-repo` | copies a component or feature from another repo, exactly or restyled |
 | `/evelan:slim-claude-md` | shrinks a project's `CLAUDE.md` to a short core plus rules that load per path |
+| `/evelan:make-artifacts-private` | makes your public claude.ai artifacts that have not changed in N days private (`/evelan:make-artifacts-private 10`): confirms the list, clicks the Share panel in your own Chrome through Claude in Chrome, and checks each result with the artifacts server |
+| `/evelan:delete-old-artifacts` | permanently deletes your claude.ai artifacts that have not changed in N days, all of them or only private, shared or public ones (`/evelan:delete-old-artifacts 90 private`): confirms the list, deletes through the artifacts server, re-checks each one before and after |
 
 ## Helper scripts
 
