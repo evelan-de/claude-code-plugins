@@ -130,6 +130,12 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see
 | `/evelan:make-artifacts-private` | makes your public claude.ai artifacts that have not changed in N days private (`/evelan:make-artifacts-private 10`): confirms the list, clicks the Share panel in your own Chrome through Claude in Chrome, and checks each result with the artifacts server |
 | `/evelan:delete-old-artifacts` | permanently deletes your claude.ai artifacts that have not changed in N days, all of them or only private, shared or public ones (`/evelan:delete-old-artifacts 90 private`): confirms the list, deletes through the artifacts server, re-checks each one before and after |
 
+### Video
+
+| Skill | What it does |
+| --- | --- |
+| `/evelan:make-video` | makes a video with HyperFrames from a plain description, for designers too: checks the setup, asks for the brief, offers three storylines, builds the one you pick and hands over the preview; a voiceover (Voicebox or Gemini) or a Figma import only when you ask |
+
 ## Helper scripts
 
 The scripts in `bin/` are on the PATH once the plugin is installed. They are Python 3
