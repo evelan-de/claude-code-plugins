@@ -16,7 +16,7 @@ differ, these win.
 
 ## Every video
 
-- Format 1920 × 1080 at 30 fps unless the brief says otherwise.
+- The size from the brief (where it will be shown), always 30 fps.
 - Sound effects only on things that visibly happen: a click, a message landing, a
   toggle switching. No music unless the person asked for it. No voice unless the person
   asked for one (references/voiceover.md).
