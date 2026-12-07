@@ -47,8 +47,8 @@ Look for `/hyperframes` in this session's skills. With HeyGen's plugin the names
 whichever names exist, everywhere this skill says `/hyperframes`, `/media-use` or
 `/figma`.
 
-Neither exists: run `npx hyperframes skills update`. Skills load when a session starts,
-so this counts as an install (step 5).
+Neither exists: ask, then run `npx hyperframes skills update`. Skills load when a
+session starts, so this counts as an install (step 5).
 
 ## 5. Restart after any install
 

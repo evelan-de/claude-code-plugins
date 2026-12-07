@@ -18,8 +18,8 @@ with a default is not missing: use the default and say so.
 | What they don't want | The house don'ts in references/house-style.md |
 
 When nothing is missing, don't ask anything. Write the brief back as a short list, mark
-each default with "(default)", and go straight on to the three storylines in the same
-message.
+each default with "(default)", leave out the items a single-scene video skips, and go
+straight on to the three storylines in the same message.
 
 ## A filled-in brief
 

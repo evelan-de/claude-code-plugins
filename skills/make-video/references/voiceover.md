@@ -47,19 +47,20 @@ When they do, there are two providers. If the person didn't say which, ask.
 Before recording, find out which of these four cases it is. Say which one in plain words
 and fix only that one.
 
-1. **Not installed.** Download from https://voicebox.sh (Windows: the MSI installer;
+1. **Not installed.** Sign: the person has no Voicebox app (ask), and Claude Code lists
+   no voicebox MCP server at all. Download from https://voicebox.sh (Windows: the MSI installer;
    Mac: the DMG for Apple Silicon or Intel), install it and open it. Then Models (box
    icon) → Kokoro 82M. It shows a tick or "Loaded" when ready; otherwise download it
    (about 330 MB).
 2. **Installed but closed.**
    - Signs: no `voicebox_*` tools in the session, and Claude Code lists the voicebox MCP
      server as failed with `ECONNREFUSED`. `curl -s http://127.0.0.1:17493/health`
-     answers only while the app is open.
+     (or any other HTTP GET of that address) answers only while the app is open.
    - Fix: ask the person to open Voicebox, then start a new session (in the terminal
      CLI, reconnecting it in `/mcp` also works).
 3. **Open but not connected to Claude.**
    - Sign: health answers, but there are no `voicebox_*` tools.
-   - Fix: run
+   - Fix: ask, then run
      `claude mcp add --transport http --scope user voicebox http://127.0.0.1:17493/mcp --header "X-Voicebox-Client-Id: claude-code"`,
      then start a new session. Voicebox's own Settings → MCP → "Claude Code one-liner"
      connects only the current folder; `--scope user` connects all projects.
@@ -111,7 +112,8 @@ Missing: walk the person through it.
    - Windows: Start → "Edit environment variables for your account" → New.
    - Mac: add `export GEMINI_API_KEY=...` to `~/.zshrc` in a text editor.
 
-   Second option: a line `GEMINI_API_KEY=...` in the project's `.env`. Only when
+   Second option: the person writes a line `GEMINI_API_KEY=...` into the project's
+   `.env` themselves (Claude never writes the key). Only when
    `git check-ignore -q .env` succeeds; otherwise add `.env` to `.gitignore` first.
 3. Quit and reopen Claude (not needed for the `.env` option).
 
