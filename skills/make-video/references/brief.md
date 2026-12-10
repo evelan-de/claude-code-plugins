@@ -14,7 +14,7 @@ with a default is not missing: use the default and say so.
 | Exact on-screen words, in quotes | Ask if the video shows words and none were given |
 | The look (brand, real app screens, a Figma link) | The project's own brand when it has one; otherwise a plain, clean look |
 | Voiceover | No |
-| Music | None |
+| Music | Ask, unless the request says yes or no (see below) |
 | What they don't want | The house don'ts in references/house-style.md |
 
 When nothing is missing, don't ask anything. Write the brief back as a short list, mark
@@ -42,6 +42,27 @@ as choices. The answer sets the size. Every video is 30 fps.
 - Sizes checked 7 Dec 2026 against LinkedIn's video ad specs and current social media size
   guides. Platforms change them; check again when one looks off.
 
+## Music
+
+Ask "Background music?" with your suggestion and a feel to pick (calm, upbeat,
+cinematic). Suggest yes for a film over about 15 seconds that tells something, with or
+without a voice; suggest no for a shorter one, or one made to play muted (a feed that
+autoplays without sound, a looping background).
+
+When the answer is yes, the track comes from one of these. The person's own track wins;
+otherwise use the HeyGen library if HyperFrames is already signed in
+(`npx hyperframes auth status`), and if not, ask which one before signing in or
+installing anything:
+
+| Source | What it needs |
+| --- | --- |
+| The person's own track | The file, and the right to use it |
+| HeyGen's music library | A free HeyGen sign-in; `/media-use` walks the person through it |
+| Made by Gemini (Lyria) | The `GEMINI_API_KEY` from references/voiceover.md |
+| Made on this computer (MusicGen) | A few hundred MB on first use, and slow on an ordinary laptop |
+
+`/media-use` then finds or makes the track and mixes it under the voice and sound effects.
+
 ## A filled-in brief
 
 - Make a 20-second help-center clip about the AI conversation summary for teams who
@@ -53,5 +74,6 @@ as choices. The answer sets the size. Every video is 30 fps.
 - Shown in: the help center, so 16:9, 1920 × 1080.
 - Exact words on screen: "Catch up in one glance".
 - Look: the Jexity brand and the real app screens, 1:1 with the app.
-- Sound: sound effects only on things that visibly happen, no music.
+- Music: yes, calm and light, from the HeyGen library.
+- Sound effects: only on things that visibly happen.
 - Don't: glow, particles, purple gradients, invented screens.
