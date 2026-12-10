@@ -13,7 +13,8 @@ checking and what you found. Never paste the command output.
    - Chrome (the bundled one HyperFrames downloads for itself)
 
    Ignore everything else it reports (Docker, memory, disk, version notices) unless a
-   render fails later.
+   render fails later. Its TTS (Kokoro) and whisper lines matter only when the person
+   asks for a voice (references/voiceover.md).
 
 ## 2. Install what is missing
 

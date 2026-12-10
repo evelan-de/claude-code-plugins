@@ -4,15 +4,16 @@
 
 When they do, there are two providers. If the person didn't say which, ask.
 
-| | Voicebox (default) | Gemini (option) |
+| | Local Kokoro (default) | Gemini (option) |
 | --- | --- | --- |
-| Where it runs | Locally on the person's computer; nothing leaves it | Google's cloud |
+| Where it runs | On the person's computer, through HyperFrames' own `npx hyperframes tts`; nothing leaves it | Google's cloud |
 | Cost | Free | Free tier, then a few cents per video (see below) |
-| Voice | Kokoro 82M, profile "Heart" (`af_heart`, American English, female) | `gemini-3.8-flash-tts`, voice "Kore" (what we tested) |
-| Languages | Kokoro: English US/UK, Spanish, French, Hindi, Italian, Brazilian Portuguese, Japanese, Chinese. **No German.** | 100+ languages, German included |
-| Needs | The Voicebox app installed, open and connected | A Gemini API key |
+| Voice | Kokoro 82M, voice "Heart" (`af_heart`, American English, female) | `gemini-3.8-flash-tts`, voice "Kore" (what we tested) |
+| Languages | English US/UK, Spanish, French, Hindi, Italian, Brazilian Portuguese, Japanese, Chinese. **No German.** | 100+ languages, German included |
+| Needs | Python with two packages and about 1.2 GB of models, once (setup below) | A Gemini API key |
 
-- Default to Voicebox: local first.
+- Default to local Kokoro: local first. This overrides `/media-use`'s advice to try a
+  HeyGen sign-in before the local voice; the local voice needs no sign-in.
 - Recommend Gemini when the person wants German or another language Kokoro lacks, or a
   more natural read. In our test of three voices for the showreel, the team rated
   Gemini the most natural, Kokoro "Heart" second and Qwen CustomVoice "Ryan" last (too
@@ -25,7 +26,9 @@ When they do, there are two providers. If the person didn't say which, ask.
 - One short line per scene. Each line ends before the next scene starts.
 - Numbers as words: "Eleven forty-seven", not "23:47". A comma where you'd breathe.
 - Don't repeat on screen, word for word, what the voice says.
-- Transcribe every take to catch swallowed words. Record any wrong line again.
+- Transcribe every take to catch swallowed words: `npx hyperframes transcribe <file> --json`.
+  Transcripts write numbers as digits ("1147") and split contractions ("studio is"):
+  compare the words, not the formatting. Record any wrong line again.
 - Level the finished track to -16 LUFS: two-pass ffmpeg
   `loudnorm=I=-16:TP=-1.5:LRA=11`.
 - Time the picture to the voice. Give each line a fixed start time (an anchor). The
@@ -38,50 +41,45 @@ When they do, there are two providers. If the person didn't say which, ask.
   - 0:15 By morning, it's in one inbox, already summed up.
   - 0:20 Your team replies, and Lena's booked for Saturday.
   - 0:25 Jexity Chat. A person when it counts.
-- **German or any other non-English transcription:**
-  `npx hyperframes transcribe <file> --model small --language de`. The default
-  `small.en` model silently translates German into English.
+- **German or any other non-English transcription:** Parakeet (below) detects the language
+  itself and covers German. Only if Whisper is used instead: `--model small --language de`,
+  because Whisper's default `small.en` silently translates German into English.
 
-## Voicebox (checked 7 Dec 2026, Voicebox 0.6)
+## Local Kokoro (checked 10 Dec 2026)
 
-Before recording, find out which of these four cases it is. Say which one in plain words
-and fix only that one.
+### Setup, only when the person asks for a voice
 
-1. **Not installed.** Sign: the person has no Voicebox app (ask), and Claude Code lists
-   no voicebox MCP server at all. Download from https://voicebox.sh (Windows: the MSI installer;
-   Mac: the DMG for Apple Silicon or Intel), install it and open it. Then Models (box
-   icon) → Kokoro 82M. It shows a tick or "Loaded" when ready; otherwise download it
-   (about 330 MB).
-2. **Installed but closed.**
-   - Signs: no `voicebox_*` tools in the session, and Claude Code lists the voicebox MCP
-     server as failed with `ECONNREFUSED`. `curl -s http://127.0.0.1:17493/health`
-     (or any other HTTP GET of that address) answers only while the app is open.
-   - Fix: ask the person to open Voicebox, then start a new session (in the terminal
-     CLI, reconnecting it in `/mcp` also works).
-3. **Open but not connected to Claude.**
-   - Sign: health answers, but there are no `voicebox_*` tools.
-   - Fix: ask, then run
-     `claude mcp add --transport http --scope user voicebox http://127.0.0.1:17493/mcp --header "X-Voicebox-Client-Id: claude-code"`,
-     then start a new session. Voicebox's own Settings → MCP → "Claude Code one-liner"
-     connects only the current folder; `--scope user` connects all projects.
-4. **No "Heart" voice.**
-   - Sign: `voicebox_list_profiles` has no profile named exactly Heart.
-   - Fix, in the app: Voices (microphone icon) → New Voice → the Built-in voice tab →
-     Engine: Kokoro 82M → click Heart → Name: Heart → Create Profile.
+Run `npx hyperframes doctor` and `npx hyperframes models list`. Ask before each install.
 
-Cases 2 and 3 need a new session: say so and stop, don't record.
+1. **The voice.** Doctor's "TTS (Kokoro)" line says "Kokoro deps installed" when it is
+   ready. Otherwise:
+   - Python 3.8 or newer: `py --version` on Windows, `python3 --version` on a Mac.
+     Missing: on Windows the person installs it from https://www.python.org/downloads/;
+     on a Mac, `brew install python`. A new Python means quitting and reopening Claude
+     (setup.md step 5).
+   - The two packages, about 200 MB: `py -m pip install kokoro-onnx soundfile` on
+     Windows, `python3 -m pip install kokoro-onnx soundfile` on a Mac. No restart needed.
+   - Mac only, if pip refuses with "externally-managed-environment": run
+     `python3 -m venv ~/.hyperframes-kokoro`, then
+     `~/.hyperframes-kokoro/bin/pip install kokoro-onnx soundfile`, add
+     `export HYPERFRAMES_PYTHON=~/.hyperframes-kokoro/bin/python` to `~/.zshrc`, and
+     reopen Claude. (Not yet tried on a Mac.)
+2. **Checking takes.** `models list` shows `parakeet` as installed. Otherwise run
+   `npx hyperframes models install parakeet` (about 640 MB). Don't set up Whisper on
+   Windows: it needs Visual Studio build tools.
 
-How we made the takes:
+The Kokoro model itself (about 340 MB) downloads on the first line by itself. That line
+takes about half a minute; later lines take a few seconds.
 
-1. `voicebox_speak({ text, profile: "Heart", language: "en" })`. It plays aloud and
-   returns a generation id.
-2. Poll `http://127.0.0.1:17493/generate/{id}/status` until it is done.
-3. Download the WAV from `http://127.0.0.1:17493/audio/{id}` into `assets/vo/raw/`.
-4. Check each take with `voicebox_transcribe`.
+### Recording
 
-Voicebox must stay open while Claude records. For German, Voicebox has Qwen3-TTS and
-Chatterbox Multilingual, but both copy a voice from a 10 to 30 s recording, which needs
-that person's OK. That is untested; for German, offer Gemini.
+1. One file per line:
+   `npx hyperframes tts "<line>" --voice af_heart -o assets/vo/raw/<nn>-<name>.wav --json`.
+   The JSON gives `durationSeconds` for the anchor check.
+2. A line that sounds rushed: rewrite it first; `--speed 0.95` only as a last step.
+3. Transcribe each take and compare the words.
+4. Claude can't hear the takes. Give the person the file paths to listen to, or let them
+   listen in the preview.
 
 ## Gemini (checked 7 Dec 2026)
 
@@ -140,4 +138,4 @@ From https://aistudio.google.com/docs/terms:
   apply to the free quota too, so it is not used that way. That covers Evelan in
   Germany.
 - Teammates working from outside the EEA should still keep unreleased product details
-  out of free-tier scripts, or use Voicebox.
+  out of free-tier scripts, or use the local voice.
