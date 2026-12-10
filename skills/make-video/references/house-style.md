@@ -18,8 +18,8 @@ differ, these win.
 
 - The size from the brief (where it will be shown), always 30 fps.
 - Sound effects only on things that visibly happen: a click, a message landing, a
-  toggle switching. No music unless the person asked for it. No voice unless the person
-  asked for one (references/voiceover.md).
+  toggle switching. Music only as the brief says (references/brief.md). No voice unless
+  the person asked for one (references/voiceover.md).
 - Show real things from their source. In a product repo, read the app's own components,
   styles and copy so every screen is 1:1 with the app. Never invent a screen, a button,
   a logo or data. If the source can't be found, ask for a screenshot or a Figma link.

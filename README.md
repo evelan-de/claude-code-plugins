@@ -134,7 +134,7 @@ Adapted from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see
 
 | Skill | What it does |
 | --- | --- |
-| `/evelan:make-video` | makes a video with HyperFrames from a plain description, for designers too: checks the setup, asks for the brief, offers three storylines, builds the one you pick and hands over the preview; a voiceover (Voicebox or Gemini) or a Figma import only when you ask |
+| `/evelan:make-video` | makes a video with HyperFrames from a plain description, for designers too: checks the setup, asks for the brief, offers three storylines, builds the one you pick and hands over the preview; a voiceover (local Kokoro or Gemini) or a Figma import only when you ask |
 
 ## Helper scripts
 
