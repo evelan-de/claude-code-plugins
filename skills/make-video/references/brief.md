@@ -49,15 +49,16 @@ cinematic). Suggest yes for a film over about 15 seconds that tells something, w
 without a voice; suggest no for a shorter one, or one made to play muted (a feed that
 autoplays without sound, a looping background).
 
-When the answer is yes, the track comes from one of these. The person's own track wins;
-otherwise use the HeyGen library if HyperFrames is already signed in
-(`npx hyperframes auth status`), and if not, ask which one before signing in or
-installing anything:
+When the answer is yes, the default is HeyGen's music library, as in HyperFrames itself.
+A track the person already gave is used as given. Otherwise check
+`npx hyperframes auth status`: signed in, use the library without asking. Not signed in,
+offer the sources below in this order, the first as the suggestion, and wait for the
+choice before signing in or installing anything.
 
 | Source | What it needs |
 | --- | --- |
+| HeyGen's music library (default) | A free HeyGen sign-in, once; `/media-use` walks the person through it |
 | The person's own track | The file, and the right to use it |
-| HeyGen's music library | A free HeyGen sign-in; `/media-use` walks the person through it |
 | Made by Gemini (Lyria) | The `GEMINI_API_KEY` from references/voiceover.md |
 | Made on this computer (MusicGen) | A few hundred MB on first use, and slow on an ordinary laptop |
 
